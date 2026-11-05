@@ -142,6 +142,16 @@
     .footer-links{line-height:1.65}
     .mobile-cta{border-radius:999px}
     @media(max-width:850px){.hero{padding:65px 0}.hero-grid{gap:35px}.faq-grid{grid-template-columns:1fr;gap:20px}.promise-grid{gap:38px}}
+    .mobile-menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:#fff;cursor:pointer;flex-shrink:0}
+    .mobile-menu-toggle span{display:block;width:19px;height:2px;background:var(--navy);border-radius:2px;transition:transform .2s,opacity .2s}
+    .mobile-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+    .mobile-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+    .mobile-nav-panel{position:absolute;top:calc(100% + 1px);left:0;right:0;padding:12px 20px 18px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 35px rgba(9,43,75,.12);display:grid;gap:4px;max-height:calc(100vh - 90px);overflow:auto}
+    .mobile-nav-panel[hidden]{display:none}
+    .mobile-nav-panel a{padding:13px 15px;border-radius:12px;color:var(--navy);font-size:14px;font-weight:700}
+    .mobile-nav-panel a:hover,.mobile-nav-panel a[aria-current="page"]{background:#edf7ff;color:var(--blue)}
+    @media(max-width:850px){header .nav{position:relative}.navlinks{display:none}.mobile-menu-toggle{display:flex}.nav-order{display:none}.mobile-nav-panel{z-index:30}}
     @media(max-width:560px){.nav{height:68px}.brand-logo{width:130px}.hero{padding:53px 0}.hero h1{font-size:43px;letter-spacing:-2.4px}.hero-grid{gap:26px}.hero-art{min-height:300px}.art-main{height:275px;border-width:5px}.stat{padding-left:10%}section{padding:70px 0}.service-card{padding:24px}.faq-list details{padding:17px}.cta-wrap{padding:55px 0}.cta{padding:29px 23px;border-radius:24px}.mobile-cta{left:10px;right:10px;bottom:10px}}
 
   </style>
@@ -150,8 +160,12 @@
   <div class="topbar"><div class="container"><span>✨ <strong>Clean, It’s Your Choice.</strong> Perawatan bersih sesuai pilihanmu</span><span><strong>Mr Clean Laundry</strong> · Parepare</span></div></div>
   <header><nav class="container nav" aria-label="Navigasi utama">
     <a class="brand" href="#home" aria-label="Mr Clean Laundry"><img class="brand-logo" src="assets/mr-clean-logo.svg" alt="Mr Clean logo"></a>
-    <div class="navlinks"><a href="#layanan">Layanan</a><a href="#keunggulan">Keunggulan</a><a href="#cara">Cara Kerja</a><a href="#antar-jemput">Antar-Jemput</a><a href="#ulasan">Ulasan</a><a href="#faq">FAQ</a><a href="#kemitraan">Kemitraan</a><a href="#kontak">Kontak</a></div>
-    <a class="btn btn-yellow contact-link" href="https://wa.me/6285143971798" target="_blank" rel="noopener">Pesan via WhatsApp <span>↗</span></a>
+    <div class="navlinks" id="desktopNavlinks"><a href="#layanan">Layanan</a><a href="#keunggulan">Keunggulan</a><a href="#cara">Cara Kerja</a><a href="#antar-jemput">Antar-Jemput</a><a href="#ulasan">Ulasan</a><a href="#faq">FAQ</a><a href="#kemitraan">Kemitraan</a><a href="#kontak">Kontak</a></div>
+    <a class="btn btn-yellow contact-link nav-order" href="https://wa.me/6285143971798" target="_blank" rel="noopener">Pesan via WhatsApp <span>↗</span></a>
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileNavPanel"><span></span><span></span><span></span></button>
+    <div class="mobile-nav-panel" id="mobileNavPanel" hidden>
+      <a href="#home">Beranda</a><a href="#layanan">Layanan</a><a href="#keunggulan">Keunggulan</a><a href="#cara">Cara Kerja</a><a href="#antar-jemput">Antar-Jemput</a><a href="#ulasan">Ulasan</a><a href="#faq">FAQ</a><a href="#kemitraan">Kemitraan</a><a href="#kontak">Kontak</a>
+    </div>
   </nav></header>
   <main>
     <section class="hero" id="home"><div class="container hero-grid">
@@ -301,14 +315,32 @@
         if(updateHash && location.hash!=='#'+id)history.pushState(null,'','#'+id);
         window.scrollTo({top:0,behavior:'smooth'});
       }
+      const menuButton=document.getElementById('mobileMenuToggle');
+      const menuPanel=document.getElementById('mobileNavPanel');
+      function closeMobileMenu(){
+        if(!menuButton||!menuPanel)return;
+        menuButton.setAttribute('aria-expanded','false');
+        menuButton.setAttribute('aria-label','Buka menu navigasi');
+        menuPanel.hidden=true;
+      }
+      if(menuButton&&menuPanel){
+        menuButton.addEventListener('click',function(){
+          const open=menuButton.getAttribute('aria-expanded')!=='true';
+          menuButton.setAttribute('aria-expanded',String(open));
+          menuButton.setAttribute('aria-label',open?'Tutup menu navigasi':'Buka menu navigasi');
+          menuPanel.hidden=!open;
+        });
+      }
       document.addEventListener('click',function(e){
         const a=e.target.closest('a[href^="#"]');
         if(!a)return;
         const id=a.getAttribute('href').slice(1);
         if(!allIds.includes(id)&&id!=='kontak')return;
-        e.preventDefault();showPage(id,true);
+        e.preventDefault();showPage(id,true);closeMobileMenu();
       });
-      window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'home',false));
+      window.addEventListener('popstate',()=>{showPage(location.hash.slice(1)||'home',false);closeMobileMenu();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu();});
+      document.addEventListener('click',e=>{if(menuPanel&&!menuPanel.hidden&&!e.target.closest('#mobileNavPanel')&&!e.target.closest('#mobileMenuToggle'))closeMobileMenu();});
       document.body.classList.add('js-ready');
       showPage(location.hash.slice(1)||'home',false);
     })();
