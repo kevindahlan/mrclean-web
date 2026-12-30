@@ -148,6 +148,15 @@
     .mobile-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
     .mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
     .mobile-nav-panel{position:absolute;top:calc(100% + 1px);left:0;right:0;padding:12px 20px 18px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 35px rgba(9,43,75,.12);display:grid;gap:4px;max-height:calc(100vh - 90px);overflow:auto}
+    .pickup-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;margin:0 auto 30px;padding:24px 30px;border:1px solid #dce9f7;border-radius:24px;background:linear-gradient(125deg,#f3f8ff,#fff 58%,#fff8df);overflow:hidden}
+    .pickup-hero-copy .pickup-tag{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:#e6f0ff;color:#12396b;font-size:12px;font-weight:800;letter-spacing:.04em}
+    .pickup-hero-copy h3{margin:14px 0 8px;color:var(--navy);font-size:clamp(24px,3vw,38px);line-height:1.12;letter-spacing:-1px}
+    .pickup-hero-copy h3 span{color:#e5a900}
+    .pickup-hero-copy p{max-width:440px;margin:0;color:#52657e;line-height:1.65}
+    .pickup-hero-art{width:100%;max-width:470px;justify-self:end;display:block}
+    .pickup-hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
+    .pickup-hero-points span{font-size:12px;font-weight:700;color:#183c68;background:#eaf2fc;border-radius:99px;padding:8px 11px}
+    @media(max-width:700px){.pickup-hero{grid-template-columns:1fr;padding:22px 18px;gap:8px}.pickup-hero-art{max-width:330px;justify-self:center}.pickup-hero-copy h3{font-size:27px}}
     .mobile-nav-panel[hidden]{display:none}
     .mobile-nav-panel a{padding:13px 15px;border-radius:12px;color:var(--navy);font-size:14px;font-weight:700}
     .mobile-nav-panel a:hover,.mobile-nav-panel a[aria-current="page"]{background:#edf7ff;color:var(--blue)}
@@ -193,6 +202,17 @@
     </div></section>
 
     <section class="pickup-section" id="antar-jemput"><div class="container"><div class="section-head"><span class="kicker">Pickup & delivery</span><h2>Pesan Antar-Jemput</h2><p>Isi detail penjemputan atau pengantaran. Pesan akan disiapkan otomatis melalui WhatsApp kurir kami.</p></div>
+      <div class="pickup-hero">
+        <div class="pickup-hero-copy"><span class="pickup-tag">🚚 MR CLEAN COURIER</span><h3>Laundry dijemput,<br><span>kamu tetap santai.</span></h3><p>Kurir kami siap membantu penjemputan dan pengantaran laundry di Parepare. Atur jadwal dengan mudah melalui WhatsApp.</p><div class="pickup-hero-points"><span>✓ Praktis</span><span>✓ Tepat jadwal</span><span>✓ Antar-jemput gratis*</span></div></div>
+        <svg class="pickup-hero-art" viewBox="0 0 480 300" role="img" aria-label="Ilustrasi kurir Mr Clean Laundry mengendarai skuter membawa tas laundry" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="255" cy="145" r="125" fill="#e4efff"/><circle cx="405" cy="58" r="22" fill="#ffd34d"/><path d="M35 250h405" stroke="#c8d9ee" stroke-width="5" stroke-linecap="round"/>
+          <rect x="330" y="145" width="112" height="95" rx="13" fill="#12396b"/><path d="M352 170h68v49h-68z" fill="#1d528d"/><path d="M373 160l12-13 12 13" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="385" y="198" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">MR CLEAN</text><text x="385" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">LAUNDRY</text>
+          <path d="M170 100c-4-38 21-64 61-64 37 0 59 23 57 61l-8 18H179z" fill="#12396b"/><path d="M176 83c25-29 70-38 112-14" fill="none" stroke="#ffd34d" stroke-width="7" stroke-linecap="round"/><circle cx="229" cy="108" r="42" fill="#efb58e"/><path d="M187 104c4-42 30-58 66-47 16 5 27 17 29 35-25-5-45-17-57-30-7 18-20 31-38 42" fill="#12396b"/><path d="M211 108q7-7 14 0m17 0q7-7 14 0" stroke="#26354b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M224 128q10 10 20 0" stroke="#9d4e3c" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M185 157q42-26 82 0l22 82H160z" fill="#12396b"/><path d="M195 161l-7 42m63-42 7 42" stroke="#ffd34d" stroke-width="7" stroke-linecap="round"/><path d="M177 178l-47 54m131-54 39 42" stroke="#efb58e" stroke-width="17" stroke-linecap="round"/>
+          <path d="M95 226h211l-18 35H110z" fill="#1d528d"/><circle cx="135" cy="258" r="24" fill="#17263e"/><circle cx="135" cy="258" r="10" fill="#dbe8f8"/><circle cx="279" cy="258" r="24" fill="#17263e"/><circle cx="279" cy="258" r="10" fill="#dbe8f8"/><path d="M144 225l24-43h58l33 43" fill="none" stroke="#1d528d" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M165 186h52l-9 25h-57z" fill="#f8fbff"/><path d="M266 183l22-20h25" stroke="#17263e" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M305 163l-8-18" stroke="#17263e" stroke-width="7" stroke-linecap="round"/>
+          <path d="M85 100l-18-10m24 0-8-20" stroke="#eab000" stroke-width="6" stroke-linecap="round"/><path d="M360 95q25-18 49-4" stroke="#7aa7d9" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="7 10"/>
+        </svg>
+      </div>
       <form class="pickup-form" id="pickupForm">
         <div class="pickup-field pickup-full"><label for="pickupType">Jenis permintaan</label><select id="pickupType" name="pickupType" required><option value="Pickup / Penjemputan">Pickup / Penjemputan</option><option value="Delivery / Pengantaran">Delivery / Pengantaran</option></select></div>
         <div class="pickup-field pickup-full" id="serviceField"><label for="pickupService">Jenis layanan</label><select id="pickupService" name="pickupService"><option>Laundry Kiloan</option><option>Laundry Satuan</option><option>Dry Clean</option><option>Cuci Sepatu</option><option>Cuci Helm</option></select></div>
